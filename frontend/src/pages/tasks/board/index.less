@@ -1,0 +1,114 @@
+.taskBoard {
+  padding: 24px;
+
+  &-container {
+    width: 100%;
+  }
+
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    &-title {
+      margin: 0;
+    }
+  }
+
+  &-sprint {
+    margin-bottom: 16px;
+    background: #fff;
+    border-radius: 4px;
+    padding: 16px;
+
+    &-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 16px;
+
+      .sprint-name {
+        margin-right: 8px;
+      }
+
+      .sprint-number {
+        flex: none; /* Prevent flex layout from changing element size */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px; /* Use minimum width to ensure content is not squeezed */
+        width: 20px;
+        height: 20px;
+        background: #52c41a;
+        border-radius: 50%;
+        color: white;
+        font-size: 12px;
+        line-height: 1;
+        padding: 0; /* Remove padding to avoid affecting shape */
+        transform-origin: center; /* Ensure center alignment when transforming */
+        aspect-ratio: 1; /* Force 1:1 aspect ratio */
+      }
+
+      .points-tag {
+        margin: 0;
+        padding: 2px 8px;
+        border-radius: 12px;
+      }
+    }
+
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+
+      .date-info {
+        color: #8c8c8c;
+        font-size: 14px;
+      }
+    }
+
+    &-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+  }
+}
+
+/* Mobile device adaptation */
+@media screen and (max-width: 768px) {
+  .taskBoard {
+    padding: 16px;
+
+    &-sprint {
+      &-title {
+        .sprint-number {
+          /* Maintain same size and shape on mobile devices */
+          flex-shrink: 0;
+          width: 20px !important;
+          height: 20px !important;
+          min-width: 20px !important;
+        }
+      }
+
+      &-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      &-info {
+        flex-wrap: wrap;
+      }
+
+      &-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+  }
+}

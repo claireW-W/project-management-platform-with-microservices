@@ -1,0 +1,13 @@
+target
+.idea
+.vscode
+seata-server
+*.iml
+.vite
+*.log
+*.log.*
+*-control.*
+.DS_Store
+.dockerignore
+dist
+docker.zip
